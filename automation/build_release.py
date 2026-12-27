@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import shutil
+import sys
 import zipfile
 from pathlib import Path
 
@@ -12,7 +13,11 @@ FIXED_ZIP_TIME = (2026, 11, 25, 0, 0, 0)
 
 
 def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def write_deterministic_zip(files: list[tuple[Path, str]], out_zip: Path) -> None:
@@ -20,9 +25,12 @@ def write_deterministic_zip(files: list[tuple[Path, str]], out_zip: Path) -> Non
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for src, arcname in sorted(files, key=lambda pair: pair[1]):
             info = zipfile.ZipInfo(filename=arcname, date_time=FIXED_ZIP_TIME)
+            info.create_system = 3  # Use the same Unix attributes on every host.
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
-            zf.writestr(info, src.read_bytes())
+            info.file_size = src.stat().st_size
+            with src.open("rb") as source, zf.open(info, "w") as target:
+                shutil.copyfileobj(source, target, length=1024 * 1024)
 
 
 def build_release(repo_root: Path, version: str) -> Path:
@@ -66,13 +74,16 @@ def build_release(repo_root: Path, version: str) -> Path:
     write_deterministic_zip(zip_entries, zip_path)
 
     checksum_lines = []
-    for artifact in sorted(p for p in out_dir.iterdir() if p.is_file() and p.name != "SHA256SUMS.txt"):
+    artifacts = [out_dir / name for _, name in release_files] + [zip_path]
+    for artifact in sorted(artifacts, key=lambda path: path.name):
         checksum_lines.append(f"{sha256_file(artifact)}  {artifact.name}")
-    (out_dir / "SHA256SUMS.txt").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
+    (out_dir / "SHA256SUMS.txt").write_bytes(("\n".join(checksum_lines) + "\n").encode("utf-8"))
     return out_dir
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(description="Build release bundle and SHA256SUMS.txt.")
     parser.add_argument("--version", default="V4.1.0", help="Release version tag (default: V4.1.0).")
     parser.add_argument(
