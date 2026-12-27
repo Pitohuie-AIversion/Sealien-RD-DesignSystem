@@ -4,7 +4,7 @@
   "template_id": "IRDC-PPT-001",
   "version": "V4.1.0",
   "status": "Released",
-  "asset_count": 38,
+  "asset_count": 39,
   "assets": [
     {
       "path": ".gitattributes",
@@ -27,14 +27,20 @@
     {
       "path": "automation/build_release.py",
       "category": "automation",
-      "size_bytes": 5375,
-      "sha256": "b899ce0c693c16cc914fb98f2a7a13baac80fec567133b37fbfee4bb77a4b62a"
+      "size_bytes": 5890,
+      "sha256": "65824c16bab5e4a86982c529af82785390de05328e18c684a68ea64ec312b06f"
     },
     {
       "path": "automation/README.md",
       "category": "automation",
       "size_bytes": 823,
       "sha256": "a58d49df09c2086afabb75cc1781b80079c83aed097ab576e1a728d97cf6b3fc"
+    },
+    {
+      "path": "automation/test_build_release.py",
+      "category": "automation",
+      "size_bytes": 2136,
+      "sha256": "49589f4b894f4f41f0287ed11b4f66fc641cc2043983753a5046f8aeabf106fa"
     },
     {
       "path": "automation/validate_ppt.py",
