@@ -15,8 +15,8 @@
     {
       "path": ".github/workflows/validate-assets.yml",
       "category": ".github",
-      "size_bytes": 594,
-      "sha256": "150ed3a8391b07d76bfaa6f71f9930f3ecfd1c6e0bf96e1679997a1795b48445"
+      "size_bytes": 725,
+      "sha256": "14d932ea3ab8dccefff023258707ac72eebf020e1c1c3ad786528e9fc444bb8d"
     },
     {
       "path": ".gitignore",
@@ -27,8 +27,8 @@
     {
       "path": "automation/build_release.py",
       "category": "automation",
-      "size_bytes": 5890,
-      "sha256": "65824c16bab5e4a86982c529af82785390de05328e18c684a68ea64ec312b06f"
+      "size_bytes": 7176,
+      "sha256": "b4bb3f1396fa10a23d362d46ec0b4ca2791fdebc29b52923162ae6d56a018cc1"
     },
     {
       "path": "automation/README.md",
@@ -39,8 +39,8 @@
     {
       "path": "automation/test_build_release.py",
       "category": "automation",
-      "size_bytes": 2136,
-      "sha256": "49589f4b894f4f41f0287ed11b4f66fc641cc2043983753a5046f8aeabf106fa"
+      "size_bytes": 4978,
+      "sha256": "81a684c5a6917b7d78f60d46d405deedaa931d284a3884d1289ea0dd55b9b685"
     },
     {
       "path": "automation/validate_ppt.py",

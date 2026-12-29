@@ -23,3 +23,6 @@ jobs:
 
       - name: Validate OOXML packages, brand assets, manifest, and PDF manual
         run: python automation/validate_ppt.py
+
+      - name: Test release packaging and recovery from build errors
+        run: python -m unittest automation.test_build_release
