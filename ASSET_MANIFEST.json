@@ -4,7 +4,7 @@
   "template_id": "IRDC-PPT-001",
   "version": "V4.1.0",
   "status": "Released",
-  "asset_count": 38,
+  "asset_count": 39,
   "assets": [
     {
       "path": ".gitattributes",
@@ -15,8 +15,8 @@
     {
       "path": ".github/workflows/validate-assets.yml",
       "category": ".github",
-      "size_bytes": 594,
-      "sha256": "150ed3a8391b07d76bfaa6f71f9930f3ecfd1c6e0bf96e1679997a1795b48445"
+      "size_bytes": 725,
+      "sha256": "14d932ea3ab8dccefff023258707ac72eebf020e1c1c3ad786528e9fc444bb8d"
     },
     {
       "path": ".gitignore",
@@ -27,14 +27,20 @@
     {
       "path": "automation/build_release.py",
       "category": "automation",
-      "size_bytes": 5375,
-      "sha256": "b899ce0c693c16cc914fb98f2a7a13baac80fec567133b37fbfee4bb77a4b62a"
+      "size_bytes": 7176,
+      "sha256": "b4bb3f1396fa10a23d362d46ec0b4ca2791fdebc29b52923162ae6d56a018cc1"
     },
     {
       "path": "automation/README.md",
       "category": "automation",
       "size_bytes": 823,
       "sha256": "a58d49df09c2086afabb75cc1781b80079c83aed097ab576e1a728d97cf6b3fc"
+    },
+    {
+      "path": "automation/test_build_release.py",
+      "category": "automation",
+      "size_bytes": 4978,
+      "sha256": "81a684c5a6917b7d78f60d46d405deedaa931d284a3884d1289ea0dd55b9b685"
     },
     {
       "path": "automation/validate_ppt.py",
